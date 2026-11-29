@@ -399,7 +399,7 @@ const ovClose=()=>{OV.hidden=true},
   nFlash=o=>RM.matches||o.el.animate([{boxShadow:'0 0 0 2px var(--onb)'},{boxShadow:'0 0 0 2px transparent'}],{duration:700}),  // the card answers the key
   nKey=w=>{const o=nAct;if(!o||!N.includes(o))return;  // C/R/Delete on the active card
     if(w==='c'){(o.out||'').trim()&&(copy(o.out),nFlash(o))}
-    else if(w==='r'){if(o.k!=='t')return;const n=N.length;translate(o.t,o.rs);N.length>n&&kill(o)}  // the old card goes only once the new one exists (no key: Settings opens, nothing is lost)
+    else if(w==='r'){if(o.k==='t')translate(o.t,o.rs,null,o)}
     else{const L=nOrd(),i=L.indexOf(o),nx=L[i+1]||L[i-1]||null,d=ndata();kill(o);nx&&act(nx);
       undoD={d,a:annOff};$('mUndo').hidden=false;clearTimeout(undoT);undoT=setTimeout(()=>$('mUndo').hidden=true,1e4)}},
   ovJump=o=>{act(o);const w=want(o),pg=o.rs?.[0]?.[0];w!=null?(SC.scrollTop=Math.max(0,w-SC.clientHeight*.32)):pg&&goto(pg);ovClose()},
@@ -453,45 +453,57 @@ function shell(o,label){const it=el('div','item '+o.k),ih=el('div','ih');o.ia=el
   return it}
 // translate(t,rs,sv): t is the text from the PDF selection; rs its rects; sv: a saved note shown again
 // without a request. Requests run side by side, one per note
-async function translate(t,rs,sv){
+async function translate(t,rs,sv,existing){
+  if(existing?.ia.classList.contains('run'))return;
   t=(t??'').trim();
   if(!t)return msg('Select text in the PDF to translate it');
   if(!sv&&!tbAi()&&!$('mKey').value.trim()){cfg(1);return msg('Add an API key first')}
   rs===undefined&&(rs=selA?.t===t?selA.rs:null);
   const t0=performance.now(),model=sv?.m||MODEL,
-    o={k:'t',t,rs,m:model,fy:rs?0:sv?sv.fy:(SC.scrollTop+8)/(docH()||1),ac:new AbortController()},ok=()=>nLast===o,
-    it=shell(o,'Translation'),a=el('div','a'),tx=el('span','tx'),
+    o=existing||{k:'t',t,rs,m:model,fy:rs?0:sv?sv.fy:(SC.scrollTop+8)/(docH()||1)},previous=o.out||'',ok=()=>nLast===o,
+    it=existing?o.el:shell(o,'Translation'),a=existing?it.querySelector('.a'):el('div','a'),tx=el('span','tx',previous),
     wt=el('div','wt'),tm=el('span','tm','0 s'),sb=ibtn('stop','Stop',()=>o.ac.abort());
-  o.md.textContent=model;wt.innerHTML=MARK;wt.append(el('span','sh','Translating'),tm);a.append(wt,tx);rs||it.insertBefore(el('div','u',t),null);it.append(a);
-  o.ia.append(sb);o.ia.classList.add('run');nLast=o;
+  o.ac=new AbortController();wt.innerHTML=MARK;wt.append(el('span','sh','Translating'),tm);
+  a.className='a';a.replaceChildren(wt,tx);
+  if(!existing){o.md.textContent=model;rs||it.append(el('div','u',t));it.append(a)}
+  o.ia.replaceChildren(sb);o.ia.classList.add('run');nLast=o;
   const iv=setInterval(()=>tm.textContent=Math.round((performance.now()-t0)/1e3)+' s',1e3);
-  let th=null,tb=null,tsm=null,t1=0,t2=0,thc=0,acc='',shut=0,cut=0,bad=0;
+  let th=null,tb=null,tsm=null,t1=0,t2=0,acc='',shut=0,cut=0,bad=0;
   const think=s=>{if(!th){t1=performance.now();tsm=el('summary',0,'Thinking…');tb=el('div','th');th=el('details','tk');th.open=true;th.append(tsm,tb);a.prepend(th)}
-      tb.append(s);thc+=s.length},
-    show=s=>{acc=s;tx.textContent=s;t2||(t2=performance.now());wt.hidden=true;th&&!shut&&(shut=1,th.open=false)};
+      tb.append(s)},
+    show=s=>{acc=s;if(!previous){tx.textContent=s;wt.hidden=true}t2||(t2=performance.now());th&&!shut&&(shut=1,th.open=false)};
   sv||msg('Translating with '+model+'…');
-  try{if(sv){show(sv.out);return}
+  try{if(sv){show(sv.out||'');return}
     let msgs=[{role:'system',content:$('mPrompt').value.replaceAll('{lang}',$('mLang').value)},{role:'user',content:t}];
     for(let round=0;;round++){
-      const r=await ask(model,msgs,o.ac,{think,text:show});
+      const prefix=acc,r=await ask(model,msgs,o.ac,{think,text:s=>show(prefix+s)});
       cut=r.cut;
       if(!cut||round>=3)break;
       ok()&&msg(`Cut off at the token limit; continuing (${round+1}/3)…`);
-      msgs=[...msgs,{role:'assistant',content:acc},{role:'user',content:'Continue the translation exactly where it stopped, without repeating anything.'}]
+      msgs=[...msgs,{role:'assistant',content:r.out},{role:'user',content:'Continue the translation exactly where it stopped, without repeating anything.'}]
     }
-    if(!acc&&!thc)throw Error('Empty reply');
+    if(!acc.trim())throw Error('Empty reply');
+    if(previous&&cut)throw Error('Translation reached the token limit');
     ok()&&msg(cut?'Translated, but cut off at the token limit — lower Think or translate less text':'Translated');
   }catch(e){bad=1;
-    if(e.name==='AbortError'){if(!acc){a.classList.add('dim');tx.textContent='Stopped'}ok()&&msg('Stopped')}
-    else{a.classList.add('er');tx.textContent='✖ '+e.message;ok()&&msg('Translation failed')}
+    const stopped=e.name==='AbortError',message=stopped?'Stopped':'✖ '+e.message;
+    if(previous)a.append(el('div',stopped?'dim':'er',message));
+    else if(!stopped||!acc){a.classList.add(stopped?'dim':'er');tx.textContent=message}
+    ok()&&msg(stopped?'Stopped':'Translation failed')
   }finally{
     clearInterval(iv);wt.hidden=true;sb.remove();o.ia.classList.remove('run');
     if(th){th.classList.add('ok');tsm.textContent='Thought for '+Math.max(1,Math.round(((t2||performance.now())-t1)/1e3))+' s'}
-    o.out=acc;sv||(o.md.textContent=model+' · '+((performance.now()-t0)/1e3).toFixed(1)+' s');
-    acc&&o.ia.append(ibtn('copy','Copy the translation',()=>copy(acc)));
-    bad&&o.ia.append(ibtn('retry','Translate again',()=>{kill(o);translate(t,rs)}));
+    o.out=bad&&previous?previous:acc;
+    if(!bad){tx.textContent=o.out;o.m=model}
+    if(!sv&&!(bad&&previous))o.md.textContent=model+' · '+((performance.now()-t0)/1e3).toFixed(1)+' s';
+    o.out&&o.ia.append(ibtn('copy','Copy the translation',()=>copy(o.out)));
+    bad&&o.ia.append(ibtn('retry','Translate again',()=>translate(t,rs,null,o)));
     o.ia.append(ibtn('x','Remove',()=>kill(o)));
-    acc&&chatUI(o,sv?.chat);sv||nsave();
+    if(o.out&&!o.cv)chatUI(o,sv?.chat);
+    if(!sv){
+      if(N.includes(o))nsave();
+      else{const tab=TABS.find(tab=>tab.notes?.includes(o));if(tab)nsaveTab(tab.pdfName,fprOf(tab.pdf),tab.notes)}
+    }
   }
 }
 // comment(t,rs,sv): a note of your own on the selection; an empty one goes away when it loses focus
@@ -685,19 +697,24 @@ const open=(f,h)=>f.arrayBuffer().then(b=>openPdf(b,f.name,h)).catch(e=>msg('Can
 async function openPdf(buf,name,h){
   if(!window.pdfjsLib)return msg('PDF engine failed to load — check the connection to cdnjs');
   if(!tabFresh())return false;
+  // PDF.js can transfer the input buffer to its worker. Keep a copy for recents before opening it.
+  const ab=buf.byteLength>4e7?null:(buf instanceof ArrayBuffer?buf.slice(0):buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength));
   lightMode=(buf.byteLength||0)>6e7;  // >60 MB: draw a shorter margin. Page shells stay, so jumps still land.
   try{const np=await pdfjsLib.getDocument({data:buf}).promise;pdf=np}
   catch(e){msg('Cannot open '+name+': '+e.message);tabBack();pdf||($('mHint').hidden=false);return false}
   TN=0;
   selHide();
-  clr();pdfName=name;pdfH=h||null;jsH=null;curN=1;BK=[];document.title='ocrp — '+name;document.body.classList.add('pdf');setTh(false,1);  // every open starts without the sidebarfc.clear();fClose();hintOff();$('mOv').hidden=true;let k=0;try{k=nload(JSON.parse(localStorage['mrdN:'+fpr()]||'{}'))}catch(_){}
-  let at=null;try{at=Object.values(await pdf.getAttachments()||{}).find(x=>x.filename===ATT||x.filename===AT0||x.filename===AT1)}catch(_){}
+  clr();pdfName=name;pdfH=h||null;jsH=null;curN=1;BK=[];document.title='ocrp — '+name;document.body.classList.add('pdf');setTh(false,1);  // every open starts without the sidebar
+  fc.clear();fClose();hintOff();$('mOv').hidden=true;
+  let k=0;try{k=nload(JSON.parse(localStorage['mrdN:'+fpr()]||'{}'))}catch(_){}
+  const doc=pdf,fp=fpr();
+  let at=null;try{at=Object.values(await doc.getAttachments()||{}).find(x=>x.filename===ATT||x.filename===AT0||x.filename===AT1)}catch(_){}
+  if(doc!==pdf)return false;
   annOff=!!at;annN=0;$('mUndo').hidden=true;undoD=null;  // an ocrp copy: its highlights are drawn by ocrp, not twice
   if(!k&&at)try{k=nload(JSON.parse(new TextDecoder().decode(at.content)))}catch(_){}
-  const doc=pdf,a0={n:0};(async()=>{for(let i=1;i<=doc.numPages&&doc===pdf;i++)a0.n+=(await (await doc.getPage(i)).getAnnotations()).filter(a=>MK.has(a.subtype)).length;doc===pdf&&(annN=a0.n)})().catch(()=>{});
+  const a0={n:0};(async()=>{for(let i=1;i<=doc.numPages&&doc===pdf;i++)a0.n+=(await (await doc.getPage(i)).getAnnotations()).filter(a=>MK.has(a.subtype)).length;doc===pdf&&(annN=a0.n)})().catch(()=>{});
   msg(name+' · '+pdf.numPages+' pages'+(k?' · '+k+' notes restored':''));SC.scrollTop=0;fit();requestAnimationFrame(()=>pdf===doc&&fit());TH()&&buildThumbs().catch(()=>{});tabUI();
-  const sz=buf.byteLength||0,ab=sz>4e7?null:(buf instanceof ArrayBuffer?buf.slice(0):buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength));  // do not copy a huge file just to skip it
-  recPut(fpr(),name,ab,h);mkThumb(pdf).then(t=>{t&&(kTh.set(fpr(),t),recThumb(fpr(),t))});return true
+  recPut(fp,name,ab,h);mkThumb(doc).then(t=>{t&&(kTh.set(fp,t),recThumb(fp,t))});return true
 }
 function layout(){
   const g=++gen,doc=pdf;obs?.disconnect();V.replaceChildren();
