@@ -225,60 +225,59 @@ body.mq,body.mq *{cursor:crosshair!important}  /* the marquee is armed: the poin
 <div id="mMain">
 <div id="mViewWrap"><div id="mThumb"></div><div id="mView"></div>
 <div id="mHint"><div class="hint">
-<div id="mKeyFirst" hidden><b data-t="DeepSeek API key">DeepSeek API key</b>
-<input id="mKey0" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false"><button class="lnk" id="mKeySave" data-t="Save">Save</button>
-<p data-t="Stored in this browser; change it later in Settings (,).">Stored in this browser; change it later in Settings (,).</p></div>
+<div id="mKeyFirst" hidden><b>DeepSeek API key</b>
+<input id="mKey0" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false"><button class="lnk" id="mKeySave">Save</button>
+<p>Stored in this browser; change it later in Settings (,).</p></div>
 <div class="wcard">
 <div class="wh"><span class="wchip"><span id="mTW">ocrp</span><i class="cur" aria-hidden="true"></i></span>
 <div class="wp"><svg class="wl" viewBox="0 0 300 90" preserveAspectRatio="none"><path pathLength="1" d="M174 30.5C182 30.5 188 11.5 196 11.5"/></svg><div class="mp"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div><div class="mc"><b></b><i></i><i></i><i></i></div></div>
 </div>
-<div class="wb"><h3>ocrp <span data-t="old, clean, read, paper">old, clean, read, paper</span></h3>
+<div class="wb"><h3>ocrp <span>old, clean, read, paper</span></h3>
 <ul>
-<li><svg viewBox="0 0 16 16"><path d="M4 2.5h6l2 2v9H4z"/><path d="M6 6.5h4M6 9h4"/></svg><b data-t="Open a PDF">Open a PDF</b><span><kbd>O</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><path d="M3.5 2.5h9v11h-9z"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/></svg><b data-t="Save PDF">Save PDF</b><span><kbd>P</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><b data-t="Save notes">Save notes</b><span><kbd>N</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><path d="M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.7 9h5.6l.7-9"/></svg><b data-t="Clear all notes">Clear all notes</b><span><kbd data-k="cmd">⌘</kbd><kbd data-k="shf">⇧</kbd><kbd>X</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><rect x="2.5" y="4.5" width="8" height="9" rx="1"/><path d="M5.5 2.5h7a1 1 0 0 1 1 1v7"/></svg><b data-t="Documents">Documents</b><span><kbd>D</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><path d="M6.5 4 2.5 8l4 4M9.5 4l4 4-4 4"/></svg><b data-t="Previous / next document">Previous / next document</b><span><kbd>[</kbd><kbd>]</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><path d="M2.5 12.5h11"/><circle cx="4.5" cy="6" r="1.6"/><circle cx="9" cy="8" r="1.6"/><circle cx="12.5" cy="4.5" r="1.6"/><path d="M6 6.6l1.2.9M10.4 7.2l.9-.9"/></svg><b data-t="Notes map">Notes map</b><span><kbd>M</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><path d="M4.5 6 8 2.5 11.5 6M4.5 10 8 13.5 11.5 10"/></svg><b data-t="Next / previous note">Next / previous note</b><span><kbd>J</kbd><kbd>K</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></svg><b data-t="Copy / retry / remove note">Copy / retry / remove note</b><span><kbd>C</kbd><kbd>R</kbd><kbd data-k="del">⌫</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M6.4 6.4a1.6 1.6 0 1 1 2.2 1.5c-.4.2-.6.5-.6.9v.4M8 11h.01"/></svg><b data-t="Ask about a selection">Ask about a selection</b><span><kbd>A</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><path d="M2.5 8h11M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg><b data-t="Pages">Pages</b><span><kbd>←</kbd><kbd>→</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><path d="M3 3v10M13 3v10M6 8h4"/></svg><b data-t="First / last page">First / last page</b><span data-win="Home End"><kbd data-k="cmd">⌘</kbd><kbd>↑</kbd><kbd>↓</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><path d="M6 4 3 7l3 3"/><path d="M3 7h6.5a3.25 3.25 0 0 1 0 6.5H8"/></svg><b data-t="Back from a link">Back from a link</b><span><kbd>B</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="M7 5v4M5 7h4"/><path d="m10.2 10.2 3.3 3.3"/></svg><b data-t="Zoom">Zoom</b><span><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3.3 3.3"/></svg><b data-t="Find">Find</b><span><kbd>F</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 0 0 11z" fill="currentColor" stroke="none"/></svg><b data-t="Theme">Theme</b><span><kbd>T</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="M6 3v10"/></svg><b data-t="Thumbnails">Thumbnails</b><span><kbd>H</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.4"/><path d="M2.6 8h10.8M8 2.6c1.9 2.1 1.9 8.7 0 10.8M8 2.6c-1.9 2.1-1.9 8.7 0 10.8"/></svg><b data-t="Language">Language</b><span><kbd>L</kbd></span></li>
-<li><svg viewBox="0 0 16 16"><path d="M3 5h6M12 5h1M3 11h1M7 11h6"/><circle cx="10.5" cy="5" r="1.5"/><circle cx="5.5" cy="11" r="1.5"/></svg><b data-t="Settings">Settings</b><span><kbd>,</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><path d="M4 2.5h6l2 2v9H4z"/><path d="M6 6.5h4M6 9h4"/></svg><b>Open a PDF</b><span><kbd>O</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><path d="M3.5 2.5h9v11h-9z"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/></svg><b>Save PDF</b><span><kbd>P</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><b>Save notes</b><span><kbd>N</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><path d="M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.7 9h5.6l.7-9"/></svg><b>Clear all notes</b><span><kbd data-k="cmd">⌘</kbd><kbd data-k="shf">⇧</kbd><kbd>X</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><rect x="2.5" y="4.5" width="8" height="9" rx="1"/><path d="M5.5 2.5h7a1 1 0 0 1 1 1v7"/></svg><b>Documents</b><span><kbd>D</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><path d="M6.5 4 2.5 8l4 4M9.5 4l4 4-4 4"/></svg><b>Previous / next document</b><span><kbd>[</kbd><kbd>]</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><path d="M2.5 12.5h11"/><circle cx="4.5" cy="6" r="1.6"/><circle cx="9" cy="8" r="1.6"/><circle cx="12.5" cy="4.5" r="1.6"/><path d="M6 6.6l1.2.9M10.4 7.2l.9-.9"/></svg><b>Notes map</b><span><kbd>M</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><path d="M4.5 6 8 2.5 11.5 6M4.5 10 8 13.5 11.5 10"/></svg><b>Next / previous note</b><span><kbd>J</kbd><kbd>K</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></svg><b>Copy / retry / remove note</b><span><kbd>C</kbd><kbd>R</kbd><kbd data-k="del">⌫</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M6.4 6.4a1.6 1.6 0 1 1 2.2 1.5c-.4.2-.6.5-.6.9v.4M8 11h.01"/></svg><b>Ask about a selection</b><span><kbd>A</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><path d="M2.5 8h11M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg><b>Pages</b><span><kbd>←</kbd><kbd>→</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><path d="M3 3v10M13 3v10M6 8h4"/></svg><b>First / last page</b><span data-win="Home End"><kbd data-k="cmd">⌘</kbd><kbd>↑</kbd><kbd>↓</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><path d="M6 4 3 7l3 3"/><path d="M3 7h6.5a3.25 3.25 0 0 1 0 6.5H8"/></svg><b>Back from a link</b><span><kbd>B</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="M7 5v4M5 7h4"/><path d="m10.2 10.2 3.3 3.3"/></svg><b>Zoom</b><span><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3.3 3.3"/></svg><b>Find</b><span><kbd>F</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 0 0 11z" fill="currentColor" stroke="none"/></svg><b>Theme</b><span><kbd>T</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="M6 3v10"/></svg><b>Thumbnails</b><span><kbd>H</kbd></span></li>
+<li><svg viewBox="0 0 16 16"><path d="M3 5h6M12 5h1M3 11h1M7 11h6"/><circle cx="10.5" cy="5" r="1.5"/><circle cx="5.5" cy="11" r="1.5"/></svg><b>Settings</b><span><kbd>,</kbd></span></li>
 </ul></div>
-<div class="wf"><span><span class="ph">Press <kbd>?</kbd> to show this card</span><br>demo · © 2026 Jieqiang He · <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0-or-later</a> · <a href="https://github.com/JieqiangHe" target="_blank" rel="noopener">GitHub ↗</a></span></div>
+<div class="wf"><span>Press <kbd>?</kbd> to show this card<br>demo · © 2026 Jieqiang He · <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0-or-later</a> · <a href="https://github.com/JieqiangHe" target="_blank" rel="noopener">GitHub ↗</a></span></div>
 </div>
 </div></div>
 <div id="mNotes"></div>
-<section id="mConn" hidden aria-label="Settings"><div class="sheet"><header><button class="ib" id="mConnX" title="Back (Esc)" data-tt="Back (Esc)"><svg class="chg" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><b data-t="Settings">Settings</b></header>
+<section id="mConn" hidden aria-label="Settings"><div class="sheet"><header><button class="ib" id="mConnX" title="Back (Esc)"><svg class="chg" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><b>Settings</b></header>
 <div id="mConnB">
 <div class="card"><b>DeepSeek</b><i class="dsdot" id="mDsDot"></i><div class="kv">
-<span data-t="Model">Model</span><span id="mModel"></span>
-<span data-t="Think">Think</span><div title="Reasoning effort: how hard the model thinks before answering"><select id="mThink"><option value="low" data-t="Low">Low</option><option value="high" data-t="High">High</option><option value="max" data-t="Max">Max</option></select></div>
-<span data-t="Key">Key</span><input id="mKey" type="password" autocomplete="off" placeholder="API key" spellcheck="false">
-<span data-t="URL">URL</span><input id="mEp" spellcheck="false">
+<span>Model</span><span id="mModel"></span>
+<span>Think</span><div title="Reasoning effort: how hard the model thinks before answering"><select id="mThink"><option value="low">Low</option><option value="high">High</option><option value="max">Max</option></select></div>
+<span>Key</span><input id="mKey" type="password" autocomplete="off" placeholder="API key" spellcheck="false">
+<span>URL</span><input id="mEp" spellcheck="false">
 </div>
-<p data-t="Keys stay in this browser.">Keys stay in this browser.</p></div>
-<div class="card"><b data-t="Translating">Translating</b><div class="kv"><span data-t="Into">Into</span><div><select id="mLang"></select></div></div>
-<label class="gr" title="Translate as soon as text is selected in the PDF"><input type="checkbox" id="mAuto"><span data-t="Auto — translate as soon as text is selected">Auto — translate as soon as text is selected</span></label><textarea id="mPrompt" hidden></textarea>
+<p>Keys stay in this browser.</p></div>
+<div class="card"><b>Translating</b><div class="kv"><span>Into</span><div><select id="mLang"></select></div></div>
+<label class="gr" title="Translate as soon as text is selected in the PDF"><input type="checkbox" id="mAuto"><span>Auto — translate as soon as text is selected</span></label><textarea id="mPrompt" hidden></textarea>
 </div>
 </div></div></section>
 </div>
 <svg id="mLink"></svg>
 <div id="mMarq" hidden></div><div id="mPeek" hidden></div>
-<div id="mSelT" hidden><button data-s="t" title="Translate the selection" data-tt="Translate the selection"><svg class="chg" viewBox="0 0 16 16"><path d="M2.5 4h6M5.5 2.5V4M4 4c.5 2.5 2 4 4 5M7.5 4c-.5 2.5-2 4.5-4.5 5.5M9 13.5l2.5-6 2.5 6M9.8 11.6h3.4"/></svg><span data-t="Translate">Translate</span></button><button data-s="a" title="Ask about the selection (A)" data-tt="Ask about the selection (A)"><svg class="chg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M6.4 6.4a1.6 1.6 0 1 1 2.2 1.5c-.4.2-.6.5-.6.9v.4"/><path d="M8 11h.01"/></svg><span data-t="Ask">Ask</span></button><button data-s="c" title="Write your own comment on the selection" data-tt="Write your own comment on the selection"><svg class="chg" viewBox="0 0 16 16"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v5a1.5 1.5 0 0 1-1.5 1.5H7l-3 2.5V11A1.5 1.5 0 0 1 3 9.5z"/></svg><span data-t="Comment">Comment</span></button></div>
+<div id="mSelT" hidden><button data-s="t" title="Translate the selection"><svg class="chg" viewBox="0 0 16 16"><path d="M2.5 4h6M5.5 2.5V4M4 4c.5 2.5 2 4 4 5M7.5 4c-.5 2.5-2 4.5-4.5 5.5M9 13.5l2.5-6 2.5 6M9.8 11.6h3.4"/></svg><span>Translate</span></button><button data-s="a" title="Ask about the selection (A)"><svg class="chg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M6.4 6.4a1.6 1.6 0 1 1 2.2 1.5c-.4.2-.6.5-.6.9v.4"/><path d="M8 11h.01"/></svg><span>Ask</span></button><button data-s="c" title="Write your own comment on the selection"><svg class="chg" viewBox="0 0 16 16"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v5a1.5 1.5 0 0 1-1.5 1.5H7l-3 2.5V11A1.5 1.5 0 0 1 3 9.5z"/></svg><span>Comment</span></button></div>
 </div>
-<div id="mK" hidden><div role="dialog" aria-label="Open documents"><input id="mKq" type="text" placeholder="Switch document…" data-tp="Switch document…" spellcheck="false" autocomplete="off"><div id="mKl" role="listbox"></div><p><kbd>← →</kbd><span data-t="Move">Move</span><kbd data-k="ret">↵</kbd><span data-t="Open">Open</span><kbd>⌫</kbd><span data-t="Close tab">Close tab</span><kbd>Esc</kbd><span data-t="Close">Close</span></p></div></div>
-<div id="mOv" hidden><b id="mOvH"></b><div class="list" id="mOvL"></div><p class="mh"><kbd>M</kbd><span data-t="Close">Close</span></p></div>
-<div id="mFind" hidden><input id="mFindQ" type="text" placeholder="Find in the PDF" data-tp="Find in the PDF" spellcheck="false" autocomplete="off"><span id="mFindS"></span></div>
+<div id="mK" hidden><div role="dialog" aria-label="Open documents"><input id="mKq" type="text" placeholder="Switch document…" spellcheck="false" autocomplete="off"><div id="mKl" role="listbox"></div><p><kbd>← →</kbd><span>Move</span><kbd data-k="ret">↵</kbd><span>Open</span><kbd>⌫</kbd><span>Close tab</span><kbd>Esc</kbd><span>Close</span></p></div></div>
+<div id="mOv" hidden><b id="mOvH"></b><div class="list" id="mOvL"></div><p class="mh"><kbd>M</kbd><span>Close</span></p></div>
+<div id="mFind" hidden><input id="mFindQ" type="text" placeholder="Find in the PDF" spellcheck="false" autocomplete="off"><span id="mFindS"></span></div>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),V=$('mView'),SC=$('mMain'),ls=(k,v)=>{try{return v==null?localStorage[k]:localStorage[k]=v}catch(_){}};
@@ -296,47 +295,6 @@ function seg(id){const s=$(id),g=el('div','seg'),up=()=>[...g.children].forEach(
   for(const o of s.options){const b=btn(o.text);b.type='button';b.dataset.v=o.value;b.onclick=()=>{s.value=o.value;s.onchange?.();up()};g.append(b)}
   s.hidden=true;s.after(g);up()}
 
-// ---------- language (L): the interface speaks English or Chinese, and the choice sticks ----------
-let UI=ls("mrdUI")==="zh"?"zh":"en";
-const ZH={
-  "old, clean, read, paper":"old, clean, read, paper · 原始 简洁 阅读 文章",
-  "Open a PDF":"打开 PDF","Save PDF":"保存 PDF","Save notes":"保存笔记",Documents:"文档","Notes map":"笔记地图",
-  Pages:"翻页","Clear all notes":"清空全部批注","Previous / next document":"上一个 / 下一个文档","Ask about a selection":"选中后提问","First / last page":"第一页 / 最后一页","Next / previous note":"下一条 / 上一条批注","Copy / retry / remove note":"复制 / 重译 / 删除批注","Back from a link":"链接后返回",Zoom:"缩放",Find:"查找",Theme:"主题",Thumbnails:"缩略图",Language:"语言",Settings:"设置",
-  Model:"模型",Think:"思考",Key:"密钥",URL:"URL",Translating:"翻译",Into:"译为",Low:"低",High:"高",Max:"最高",
-  "Keys stay in this browser.":"密钥只留在这个浏览器里。",
-  "Auto — translate as soon as text is selected":"自动 — 选中文字即刻翻译",
-  "DeepSeek API key":"DeepSeek API key",Save:"保存",
-  "Stored in this browser; change it later in Settings (,).":"只存在这个浏览器里，之后可以在设置（,）里改。",
-  Translate:"翻译",Comment:"批注",
-  "Translate the selection":"翻译所选文字","Write your own comment on the selection":"给所选文字写批注",
-  Move:"移动",Open:"打开","Close tab":"关闭标签",Close:"关闭",
-  "Switch document…":"切换文档…","Find in the PDF":"在 PDF 中查找",
-  Translation:"翻译","Write a comment…":"写批注…","Ask about this passage…":"就这段提问…","Ask (Enter)":"提问 (Enter)",Ask:"提问",Question:"提问","Ask about the selection (A)":"就选中内容提问 (A)",Explain:"解释",Terms:"术语",Method:"方法",Evidence:"证据","Why it matters":"意义",
-  Stop:"停止",Retry:"重试","Copy the translation":"复制译文","Copy the comment":"复制批注",Remove:"删除",
-  "Translate again":"重新翻译",Thinking:"思考中",Stopped:"已停止","Thought for":"思考了",
-  notes:"条笔记",note:"条笔记","(picture)":"（图片）","(no text)":"（无文字）",
-  "no match":"无匹配",pages:"页",page:"页",
-  "Nothing yet — press O to open a PDF":"还没有文档 — 按 O 打开 PDF",current:"当前",
-  "The document list failed: ":"文档列表出错："," — opened ":" — 打开于 ",
-  "Back (Esc)":"返回 (Esc)",
-  Undo:"撤销",
-  "Close this document":"关闭这篇文档","Click to remove the picture":"点一下删掉这张图",
-  "out of storage":"这个浏览器已经存满，笔记不再自动保存。按 N 导出 Markdown；在 D 里开新副本或关掉一些文档可以腾出空间。",
-  "near storage":"快到浏览器的存储上限了，这次笔记没存下图片。按 N 可以把全部内容导出。"
-};
-const tr=s=>UI==="zh"?(ZH[s]||s):s,
-  HINT={en:"Press <kbd>?</kbd> to show this card",zh:"按 <kbd>?</kbd> 显示这张卡片"},
-  langApply=()=>{
-    document.documentElement.lang=UI==="zh"?"zh-CN":"en";
-    document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=tr(e.dataset.t)});
-    document.querySelectorAll("[data-tp]").forEach(e=>{e.placeholder=tr(e.dataset.tp)});
-    document.querySelectorAll("[data-tt]").forEach(e=>{e.title=tr(e.dataset.tt)});
-    const ph=document.querySelector("#mHint .ph");ph&&(ph.innerHTML=HINT[UI]);
-    $("mUndo").textContent=tr("Undo");
-    for(const o of N){const b=o.el.querySelector(".ih b");b&&(b.textContent=tr(o.k==="c"?"Comment":o.k==="a"?"Question":"Translation"));
-      const ce=o.el.querySelector(".ce");ce&&(ce.placeholder=tr("Write a comment…"));
-      const q=o.el.querySelector(".ci textarea");q&&(q.placeholder=tr("Ask about this passage…"))}
-    OV.hidden||ovRender();};
 // ---------- AI settings (DeepSeek), shown in the Settings sheet; stored as mrdDs<Key|Ep> ----------
 const tbAi=()=>window.tbtools&&window.tbtools.ai,  // TBtools plugin: its model, no key. A browser has neither, so DeepSeek stays.
   URL0='https://api.deepseek.com/chat/completions',MODEL='deepseek-flash',
@@ -446,10 +404,10 @@ const ovClose=()=>{OV.hidden=true},
       undoD={d,a:annOff};$('mUndo').hidden=false;clearTimeout(undoT);undoT=setTimeout(()=>$('mUndo').hidden=true,1e4)}},
   ovJump=o=>{act(o);const w=want(o),pg=o.rs?.[0]?.[0];w!=null?(SC.scrollTop=Math.max(0,w-SC.clientHeight*.32)):pg&&goto(pg);ovClose()},
   ovRender=()=>{const srt=N.slice().sort((a,b)=>(a.rs?.[0]?.[0]??1e9)-(b.rs?.[0]?.[0]??1e9)||(a.rs?.[0]?.[2]??a.fy*1e3)-(b.rs?.[0]?.[2]??b.fy*1e3));
-    OVH.textContent=N.length+' '+tr(N.length>1?'notes':'note');
+    OVH.textContent=N.length+' '+(N.length>1?'notes':'note');
     OVL.replaceChildren();
     for(const o of srt){const r=el('div','row');
-      r.append(el('em',0,o.rs?.length?'p.'+o.rs[0][0]:'—'),el('s',0,String(o.out||'').slice(0,90)||(o.img?tr('(picture)'):tr('(no text)'))));
+      r.append(el('em',0,o.rs?.length?'p.'+o.rs[0][0]:'—'),el('s',0,String(o.out||'').slice(0,90)||(o.img?'(picture)':'(no text)')));
       r.title=(o.t||'').slice(0,300);r.onclick=()=>ovJump(o);OVL.append(r)}};
 
 document.addEventListener('mousedown',e=>{OV.hidden||e.target.closest('#mOv')||ovClose()});
@@ -502,8 +460,8 @@ async function translate(t,rs,sv){
   rs===undefined&&(rs=selA?.t===t?selA.rs:null);
   const t0=performance.now(),model=sv?.m||MODEL,
     o={k:'t',t,rs,m:model,fy:rs?0:sv?sv.fy:(SC.scrollTop+8)/(docH()||1),ac:new AbortController()},ok=()=>nLast===o,
-    it=shell(o,tr('Translation')),a=el('div','a'),tx=el('span','tx'),
-    wt=el('div','wt'),tm=el('span','tm','0 s'),sb=ibtn('stop',tr('Stop'),()=>o.ac.abort());
+    it=shell(o,'Translation'),a=el('div','a'),tx=el('span','tx'),
+    wt=el('div','wt'),tm=el('span','tm','0 s'),sb=ibtn('stop','Stop',()=>o.ac.abort());
   o.md.textContent=model;wt.innerHTML=MARK;wt.append(el('span','sh','Translating'),tm);a.append(wt,tx);rs||it.insertBefore(el('div','u',t),null);it.append(a);
   o.ia.append(sb);o.ia.classList.add('run');nLast=o;
   const iv=setInterval(()=>tm.textContent=Math.round((performance.now()-t0)/1e3)+' s',1e3);
@@ -524,15 +482,15 @@ async function translate(t,rs,sv){
     if(!acc&&!thc)throw Error('Empty reply');
     ok()&&msg(cut?'Translated, but cut off at the token limit — lower Think or translate less text':'Translated');
   }catch(e){bad=1;
-    if(e.name==='AbortError'){if(!acc){a.classList.add('dim');tx.textContent=tr('Stopped')}ok()&&msg('Stopped')}
+    if(e.name==='AbortError'){if(!acc){a.classList.add('dim');tx.textContent='Stopped'}ok()&&msg('Stopped')}
     else{a.classList.add('er');tx.textContent='✖ '+e.message;ok()&&msg('Translation failed')}
   }finally{
     clearInterval(iv);wt.hidden=true;sb.remove();o.ia.classList.remove('run');
-    if(th){th.classList.add('ok');tsm.textContent=tr('Thought for')+' '+Math.max(1,Math.round(((t2||performance.now())-t1)/1e3))+' s'}
+    if(th){th.classList.add('ok');tsm.textContent='Thought for '+Math.max(1,Math.round(((t2||performance.now())-t1)/1e3))+' s'}
     o.out=acc;sv||(o.md.textContent=model+' · '+((performance.now()-t0)/1e3).toFixed(1)+' s');
-    acc&&o.ia.append(ibtn('copy',tr('Copy the translation'),()=>copy(acc)));
-    bad&&o.ia.append(ibtn('retry',tr('Translate again'),()=>{kill(o);translate(t,rs)}));
-    o.ia.append(ibtn('x',tr('Remove'),()=>kill(o)));
+    acc&&o.ia.append(ibtn('copy','Copy the translation',()=>copy(acc)));
+    bad&&o.ia.append(ibtn('retry','Translate again',()=>{kill(o);translate(t,rs)}));
+    o.ia.append(ibtn('x','Remove',()=>kill(o)));
     acc&&chatUI(o,sv?.chat);sv||nsave();
   }
 }
@@ -551,18 +509,18 @@ function pasteShot(o,e,refresh){
   r.readAsDataURL(f)}
 
 function comment(t,rs,sv){
-  const o={k:'c',t,rs,fy:0,out:sv?.out||'',img:sv?.img||'',d:sv?.d||new Date().toLocaleDateString([],{month:'short',day:'numeric'}),ac:new AbortController()},
-    it=shell(o,tr('Comment')),e=el('textarea','ce'),fit=()=>{e.style.height='auto';e.style.height=e.scrollHeight+'px'};
-  o.md.textContent=o.d;e.rows=2;e.placeholder=tr('Write a comment…');e.value=o.out;e.spellcheck=false;it.append(e);
+  const o={k:'c',t,rs,fy:0,out:sv?.out||'',img:sv?.img||'',d:sv?.d||new Date().toLocaleDateString('en',{month:'short',day:'numeric'}),ac:new AbortController()},
+    it=shell(o,'Comment'),e=el('textarea','ce'),fit=()=>{e.style.height='auto';e.style.height=e.scrollHeight+'px'};
+  o.md.textContent=o.d;e.rows=2;e.placeholder='Write a comment…';e.value=o.out;e.spellcheck=false;it.append(e);
   const pic=el('img','cm');let imgOn=0;
   const showPic=()=>{o.img?(pic.src=o.img,imgOn||(it.append(pic),imgOn=1)):imgOn&&(pic.remove(),imgOn=0)};
-  pic.title=tr('Click to remove the picture');pic.onclick=ev=>{ev.stopPropagation();o.img='';showPic();nsave()};
+  pic.title='Click to remove the picture';pic.onclick=ev=>{ev.stopPropagation();o.img='';showPic();nsave()};
   o.img&&(it.append(pic),imgOn=1);
   e.onpaste=ev=>pasteShot(o,ev,()=>{showPic();fit()});
   e.oninput=()=>{o.out=e.value;fit();clearTimeout(o.sT);o.sT=setTimeout(nsave,400)};
   e.onblur=()=>setTimeout(()=>o.out.trim()||o.img||kill(o),150);
   e.onkeydown=k=>{k.key==='Escape'&&e.blur()};
-  o.ia.append(ibtn('copy',tr('Copy the comment'),()=>copy(o.out)),ibtn('x','Remove',()=>kill(o)));
+  o.ia.append(ibtn('copy','Copy the comment',()=>copy(o.out)),ibtn('x','Remove',()=>kill(o)));
   requestAnimationFrame(fit);sv||setTimeout(()=>e.focus({preventScroll:true}));return o}
 // QP: the questions a biologist asks of a passage most often, one click each
 const QP=[['Explain','Explain this passage in plain words, as to a biologist from another field.'],
@@ -572,16 +530,16 @@ const QP=[['Explain','Explain this passage in plain words, as to a biologist fro
   ['Why it matters','Why does this matter for the paper\'s main question, and which figure or result does it support?']];
 // askN(t,rs,sv): a conversation about the selection without translating it first; an empty one goes away when it loses focus
 function askN(t,rs,sv){t=(t??'').trim();if(!t)return;
-  const o={k:'a',t,rs,fy:0,out:'',m:MODEL,d:sv?.d||new Date().toLocaleDateString([],{month:'short',day:'numeric'}),ac:new AbortController()};
-  shell(o,tr('Question'));o.md.textContent=o.d;rs||o.el.append(el('div','u',t));o.ia.append(ibtn('x',tr('Remove'),()=>kill(o)));chatUI(o,sv?.chat);
+  const o={k:'a',t,rs,fy:0,out:'',m:MODEL,d:sv?.d||new Date().toLocaleDateString('en',{month:'short',day:'numeric'}),ac:new AbortController()};
+  shell(o,'Question');o.md.textContent=o.d;rs||o.el.append(el('div','u',t));o.ia.append(ibtn('x','Remove',()=>kill(o)));chatUI(o,sv?.chat);
   const q=o.cv.querySelector('textarea');q.addEventListener('blur',()=>setTimeout(()=>o.chat.length||o.qc||q.value.trim()||document.activeElement===q||kill(o),150));
   q.addEventListener('keydown',k=>{k.key==='Escape'&&q.blur()});
   sv||setTimeout(()=>q.focus({preventScroll:true}));return o}
 // chatUI(o,saved): the conversation under a translation; the passage and its translation go with every question
 function chatUI(o,saved){
   const cv=el('div','cv'),ci=el('div','ci'),q=el('textarea'),go=btn('','Ask (Enter)'),mt=el('span','mdl',MODEL.replace(/^deepseek-/,''));
-  q.rows=1;q.placeholder=tr('Ask about this passage…');q.spellcheck=false;go.innerHTML=svg('up');ci.append(q,mt,go);cv.append(ci);o.el.append(cv);o.cv=cv;
-  const qp=el('div','qp');for(const [l,s] of QP){const b=el('button',0,tr(l));b.type='button';b.dataset.t=l;b.title=s;b.onmousedown=e=>e.preventDefault();b.onclick=()=>o.qc||chat(o,s,go,l);qp.append(b)}
+  q.rows=1;q.placeholder='Ask about this passage…';q.spellcheck=false;go.innerHTML=svg('up');ci.append(q,mt,go);cv.append(ci);o.el.append(cv);o.cv=cv;
+  const qp=el('div','qp');for(const [l,s] of QP){const b=el('button',0,l);b.type='button';b.title=s;b.onmousedown=e=>e.preventDefault();b.onclick=()=>o.qc||chat(o,s,go,l);qp.append(b)}
   cv.insertBefore(qp,ci);  // the common questions, until the first one is asked
   for(const[x,y]of saved||[])turn(o,x,y);
   q.oninput=()=>{q.style.height='auto';q.style.height=Math.min(120,q.scrollHeight)+'px'};
@@ -590,15 +548,15 @@ function chatUI(o,saved){
 const turn=(o,q,a)=>{const r=el('div','r',a??'');o.cv.insertBefore(el('div','q',q),o.cv.lastChild);o.cv.insertBefore(r,o.cv.lastChild);a!=null&&o.chat.push([q,a]);return r};
 async function chat(o,s,go,lb){  // lb: a preset's short label, shown and kept in place of its full prompt
   if(!tbAi()&&!$('mKey').value.trim()){cfg(1);return msg('Add an API key first')}
-  const r=turn(o,lb?tr(lb):s),wt=el('div','wt'),tx=el('span');let acc='';
+  const r=turn(o,lb||s),wt=el('div','wt'),tx=el('span');let acc='';
   wt.innerHTML=MARK;wt.append(el('span','sh','Thinking'));r.append(wt,tx);
-  o.qc=new AbortController();go.innerHTML=svg('stop');go.title=tr('Stop');
+  o.qc=new AbortController();go.innerHTML=svg('stop');go.title='Stop';
   const msgs=[{role:'system',content:'You help a reader understand a passage from an academic PDF; the reader is a biologist. Answer in '+$('mLang').value+', clearly and briefly, in plain text without Markdown headings.'},
     {role:'user',content:'Passage:\n'+o.t+(o.out?'\n\nTranslation:\n'+o.out:'')},{role:'assistant',content:'Got it. What would you like to know?'},
     ...o.chat.flatMap(([q,a])=>[{role:'user',content:q},{role:'assistant',content:a}]),{role:'user',content:s}];
   try{await ask(MODEL,msgs,o.qc,{think:()=>{},text:x=>{acc=x;wt.hidden=true;tx.textContent=x}});if(!acc)throw Error('Empty reply')}
   catch(e){wt.hidden=true;if(e.name==='AbortError'){acc||(r.classList.add('dim'),tx.textContent='Stopped')}else{r.classList.add('er');tx.textContent='✖ '+e.message;acc=''}}
-  finally{o.qc=null;go.innerHTML=svg('up');go.title=tr('Ask (Enter)');acc&&(o.chat.push([lb?tr(lb):s,acc]),nsave())}}
+  finally{o.qc=null;go.innerHTML=svg('up');go.title='Ask (Enter)';acc&&(o.chat.push([lb||s,acc]),nsave())}}
 NS.addEventListener('wheel',e=>{const a=e.target.closest('.a,.ce,textarea');if(a&&a.scrollHeight>a.clientHeight||e.ctrlKey)return;e.preventDefault();SC.scrollTop+=e.deltaMode?e.deltaY*16:e.deltaY},{passive:false});
 V.addEventListener('click',e=>{const p=e.target.closest('.page');if(!p||!getSelection().isCollapsed)return;
   const b=p.getBoundingClientRect(),n=+p.dataset.n,x=(e.clientX-b.left)/scale,y=(e.clientY-b.top)/scale,
@@ -616,8 +574,8 @@ const fpr=()=>pdf?.fingerprints?.[0]||'',
   ndata=()=>({ocrp:1,pdf:pdfName,fp:fpr(),notes:N.filter(has).map(nmap)}),
   nsaveTab=(nm,fp,ns)=>{if(!fp)return;const k=ns.filter(has);
     const dump=drop=>JSON.stringify({ocrp:1,pdf:nm,fp,notes:k.map(o=>drop&&o.img?{...nmap(o),img:void 0}:nmap(o))});
-    try{if(!k.length)localStorage.removeItem('mrdN:'+fp);else{let s=dump(0);if(s.length>35e5){s=dump(1);k.some(o=>o.img)&&warn(tr('near storage'))}localStorage['mrdN:'+fp]=s}}
-    catch(err){warn(tr('out of storage'))}},
+    try{if(!k.length)localStorage.removeItem('mrdN:'+fp);else{let s=dump(0);if(s.length>35e5){s=dump(1);k.some(o=>o.img)&&warn('Pictures were left out of the autosave because the notes are too large. Press N to export all notes as Markdown.')}localStorage['mrdN:'+fp]=s}}
+    catch(err){warn('Browser storage is full. Notes could not be saved. Press N to export them as Markdown.')}},
   nsave=()=>nsaveTab(pdfName,fpr(),N),
   nload=d=>{clr();for(const n of d?.notes||[])n?.t&&(n.out||n.img||n.chat?.length)&&(n.k==='c'?comment(n.t,n.rs||null,n):n.k==='a'?askN(n.t,n.rs||null,n):translate(n.t,n.rs||null,n));act(null);return N.length};
 // keep(blob,name,mime,ext,re): Chrome/Edge save dialog in the PDF's folder (re: remember the handle, so Save rewrites the same file), else a download
@@ -885,9 +843,9 @@ const kClose=()=>{$('mK').hidden=true;KQ.value=''},
     kHits=[...tabs.filter(f),...recs.filter(f)]},
   kSel=i=>{kOn=Math.max(0,Math.min(i,kHits.length-1));knodes.forEach((n,j)=>n.classList.toggle('on',j===kOn));  // arrows only move the ring: no DOM rebuild per key
     knodes[kOn]?.scrollIntoView({block:'nearest',inline:'center'})},
-  kPaint=()=>{try{kDraw()}catch(e){KL.replaceChildren(el('p',0,tr('The document list failed: ')+(e.message||e)))}},
+  kPaint=()=>{try{kDraw()}catch(e){KL.replaceChildren(el('p',0,'The document list failed: '+(e.message||e)))}},
   kDraw=()=>{kOn=Math.max(0,Math.min(kOn,kHits.length-1));imgs=new Map();knodes=[];KL.replaceChildren();
-    if(!kHits.length){KL.append(el('p',0,tr('Nothing yet — press O to open a PDF')));return}
+    if(!kHits.length){KL.append(el('p',0,'Nothing yet — press O to open a PDF'));return}
     let last='';
     kHits.forEach((x,i)=>{
       if(x.k!==last){last=x.k;i&&KL.append(el('div','sp'))}
@@ -895,10 +853,10 @@ const kClose=()=>{$('mK').hidden=true;KQ.value=''},
       const fp=x.k==='tab'?(x.i===TI?fpr():fprOf(TABS[x.i].pdf)):x.r.fp||'',t=fp&&kTh.get(fp)||x.r&&x.r.thumb,im=el('img');
       t?im.src=t:im.classList.add('mt');fp&&imgs.set(fp,im);
       c.append(im,el('b',0,x.n));
-      if(x.k==='tab'){const kx=el('i','kx','×');kx.title=tr('Close this document');
+      if(x.k==='tab'){const kx=el('i','kx','×');kx.title='Close this document';
         kx.onmousedown=ev=>{ev.preventDefault();ev.stopPropagation();kClose();tabClose(x.i)};c.append(kx)}
-      x.cur?c.append(el('small',0,tr('current'))):x.t&&c.append(el('small',0,rel(x.t)));
-      c.title=x.n+(x.k==='rec'?tr(' — opened ')+rel(x.t):'');
+      x.cur?c.append(el('small',0,'current')):x.t&&c.append(el('small',0,rel(x.t)));
+      c.title=x.n+(x.k==='rec'?' — opened '+rel(x.t):'');
       c.onmouseenter=()=>kSel(i);
       c.onmousedown=e=>{e.preventDefault();kGo(i)};
       knodes[i]=c;KL.append(c)});
@@ -939,7 +897,7 @@ const fOpen=()=>{if(!pdf)return;$('mFind').hidden=false;FQ.focus();FQ.select()},
   fText=async n=>{const c=fc.get(n);if(c!=null)return c;const t=await (await pdf.getPage(n)).getTextContent(),s=t.items.map(i=>i.str).join('');fc.set(n,s);return s},
   fScan=async()=>{fUnmark();fpages=[];fi=-1;FS.textContent='';const q=FQ.value.trim().toLowerCase();if(!q||!pdf)return;
     for(let n=1;n<=pdf.numPages;n++){let t='';try{t=await fText(n)}catch(_){}if(t.includes(q))fpages.push(n)}
-    FS.textContent=fpages.length?(fpages.length>1?fpages.length+' '+tr('pages'):'1 '+tr('page')):tr('no match')},
+    FS.textContent=fpages.length?(fpages.length>1?fpages.length+' pages':'1 page'):'no match'},
   fGo=async d=>{if(!fpages.length)return;fi=(fi+d+fpages.length)%fpages.length;const n=fpages[fi];goto(n);FS.textContent=(fi+1)+'/'+fpages.length;
     for(let i=0;i<25;i++){await new Promise(r=>setTimeout(r,80));const tl=V.querySelector(`.page[data-n="${n}"] .textLayer`);
       if(tl&&tl.querySelector('span')){fMark(tl);return}}},
@@ -1086,7 +1044,6 @@ document.addEventListener('keydown',e=>{
   else if((k==='a'||c==='KeyA')&&!selT.hidden){e.preventDefault();selT.querySelector('[data-s=a]').click()}
   else if(k==='c'||c==='KeyC')nKey('c');else if(k==='r'||c==='KeyR')nKey('r');else if(k==='backspace'||k==='delete'||c==='Backspace'||c==='Delete'){nAct&&(e.preventDefault(),nKey('x'))}
   else if(k==='m'||c==='KeyM'){e.preventDefault();OV.hidden?ovOpen():ovClose()}
-  else if(k==='l'||c==='KeyL'){e.preventDefault();UI=UI==='zh'?'en':'zh';ls('mrdUI',UI);langApply()}
   else if(k==='['||c==='BracketLeft')tabGo((TI-1+TABS.length)%TABS.length);else if(k===']'||c==='BracketRight')tabGo((TI+1)%TABS.length);
   else if((k===','||c==='Comma')&&!e.shiftKey){e.preventDefault();cfg($('mConn').hidden)}
   else if(k==='o'||c==='KeyO'){e.preventDefault();hintOff();A.open()}
@@ -1108,7 +1065,6 @@ setTheme(document.documentElement.dataset.theme==='dark');
 MAC||document.querySelectorAll('[data-k]').forEach(k=>{k.textContent=KLBL[k.dataset.k]||k.textContent});
 MAC||document.querySelectorAll('[data-win]').forEach(s=>{s.replaceChildren(...s.dataset.win.split(' ').map(x=>el('kbd',0,x)))});  // a row whose keys differ by OS: Home/End on Windows, ⌘↑/⌘↓ on a Mac
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>A[b.dataset.a]());
-langApply();  // the interface speaks the stored language from the first paint
 // the hero chip types: ocrp, then what it stands for, and back
 (function(){const el=$('mTW');if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const ws=['ocrp','old, clean, read, paper'];let w=0,i=4,del=1;
