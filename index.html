@@ -661,26 +661,24 @@ async function openFiles(fs,hs=[]){
   msg('Restored '+n+' notes from '+fs[j].name+(d.fp&&d.fp!==fpr()?' — they were saved for '+(d.pdf||'another PDF')+', so positions may be off':''))}
 
 // ---------- document tabs (svguest-style): the active pdf lives in the globals, background tabs hold snapshots; the strip shows from two ----------
-const TMAX=10,TABS=[{}];let TI=0,TN=0,TP=0,lightMode=false;  // lightMode: shorter draw margin above 60 MB. TN: this slot was pushed empty for an open that may still fail; TP: the tab to fall back to
+const TMAX=10,TABS=[{}];let TI=0,lightMode=false;  // shorter draw margin above 60 MB
 const fprOf=p=>p?.fingerprints?.[0]||'',tabNm=i=>(i===TI?pdfName:TABS[i].pdfName)||'';
 function tabHold(){TABS[TI]={pdf,pdfName,pdfH,jsH,scale,annOff,annN,curN,zr,st:SC.scrollTop,bk:BK,notes:N.slice(),act:nAct,light:lightMode};
-  obs?.disconnect();tobs?.disconnect();N.forEach(o=>o.el.remove());N.length=0;nAct=null;  // N empties here: an open that follows must not clear (fade, abort) this tab's notesNS.replaceChildren();$('mThumb').replaceChildren();V.replaceChildren();LK.innerHTML='';
+  clearPages();clearThumbs();N.forEach(o=>ro.unobserve(o.el));NS.replaceChildren();N.length=0;nAct=null;LK.replaceChildren();
+  clearTimeout(autoT);selA=null;mqLast=null;lastSel='';
   $('mUndo').hidden=true;undoD=null;clearTimeout(undoT);selHide();nLast=null;pkOff()}
 function tabShow(i){const t=TABS[TI=i]||{};lightMode=!!t.light;({pdf,pdfName,pdfH,jsH,scale,annOff,annN,curN}=t);
   pdf=pdf||null;pdfName=pdfName||'';scale=scale||1;annOff=!!annOff;annN=annN||0;curN=curN||1;TABS[i]={};BK=t.bk||[];
-  N.length=0;for(const o of t.notes||[])o.el.classList.remove('out'),N.push(o),NS.append(o.el),o.y=null;act(N.includes(t.act)?t.act:null);
+  N.length=0;for(const o of t.notes||[])o.el.classList.remove('out'),N.push(o),NS.append(o.el),ro.observe(o.el),o.y=null;act(N.includes(t.act)?t.act:null);
   col();zr=t.zr||1;
   document.title=pdf?'ocrp — '+pdfName:'ocrp';document.body.classList.toggle('pdf',!!pdf);
-  selHide();hintOff();fClose();$('mOv').hidden=true;pdf?(refit(zr).then(()=>{col();sched();SC.scrollTop=Math.min(t.st||0,SC.scrollHeight)}),TH()&&buildThumbs().catch(()=>{})):V.replaceChildren();
+  selHide();hintOff();fClose();fc.clear();$('mOv').hidden=true;
+  const doc=pdf;if(doc){refit(zr).then(()=>{if(pdf===doc){col();sched();SC.scrollTop=t.st||0}}).catch(()=>{});TH()&&buildThumbs().catch(()=>{})}
   tabUI();sched()}
-function tabFresh(){if(!pdf)return true;
-  if(TABS.length>=TMAX)return msg(TMAX+' tabs are open, the most ocrp keeps; close one to open another'),false;
-  TP=TI;tabHold();TABS.push({});TI=TABS.length-1;pdf=null;pdfName='';TN=1;return true}
-function tabBack(){if(!TN)return;TN=0;TABS.splice(TI,1);tabShow(TP)}
 function tabGo(i){if(i===TI||!TABS[i])return;tabHold();tabShow(i)}
 function tabClose(i){const nm=i===TI?pdfName:TABS[i].pdfName||'',ns=i===TI?N.slice():TABS[i].notes||[],dp=i===TI?pdf:TABS[i].pdf;
-  nsaveTab(nm,fprOf(dp),ns);ns.forEach(o=>{o.ac.abort();o.qc?.abort()});dp?.destroy().catch(()=>{});
-  if(TABS.length<2){N.forEach(o=>o.el.remove());NS.replaceChildren();$('mThumb').replaceChildren();V.replaceChildren();
+  nsaveTab(nm,fprOf(dp),ns);ns.forEach(o=>{o.ac.abort();o.qc?.abort()});if(dp)closeDocument(dp);
+  if(TABS.length<2){tabHold();fc.clear();fClose();
     pdf=null;pdfName='';pdfH=jsH=null;annOff=false;annN=0;curN=1;scale=1;zr=1;document.title='ocrp';document.body.classList.remove('pdf');col();LK.innerHTML='';
     selHide();$('mUndo').hidden=true;undoD=null;
     TABS[0]={};TI=0;tabUI();sched();$('mHint').hidden=false;return msg('Closed')}
@@ -691,60 +689,91 @@ function tabUI(){}  // the strip is gone (2026-11-01): tabs live in the Cmd+K pa
 
 // ---------- PDF ----------
 window.pdfjsLib&&(pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js');
+let pdfWorker=null,workerUsers=0;
+function releaseWorker(){if(--workerUsers===0){pdfWorker.destroy();pdfWorker=null}}
+function closeDocument(doc){return doc.destroy().catch(()=>{}).finally(releaseWorker)}
+async function loadDocument(data){
+  pdfWorker||=new pdfjsLib.PDFWorker();workerUsers++;
+  let task;try{task=pdfjsLib.getDocument({data,worker:pdfWorker});return await task.promise}
+  catch(e){try{await task?.destroy()}finally{releaseWorker()}throw e}
+}
 let pdf=null,scale=1,gen=0,obs,layP=Promise.resolve(),annOff=false,annN=0;  // annOff: draw the PDF's own annotations or not; annN: how many markup ones it has
 const annHide=v=>{if(annOff===!!v)return;annOff=!!v;if(!pdf)return;const y=SC.scrollTop;layout().then(()=>SC.scrollTop=y);TH()&&buildThumbs().catch(()=>{})};
 const open=(f,h)=>f.arrayBuffer().then(b=>openPdf(b,f.name,h)).catch(e=>msg('Cannot read '+f.name+': '+e.message));  // resolves true once open
 async function openPdf(buf,name,h){
   if(!window.pdfjsLib)return msg('PDF engine failed to load — check the connection to cdnjs');
-  if(!tabFresh())return false;
+  if(pdf&&TABS.length>=TMAX)return msg(TMAX+' tabs are open, the most ocrp keeps; close one to open another'),false;
   // PDF.js can transfer the input buffer to its worker. Keep a copy for recents before opening it.
   const ab=buf.byteLength>4e7?null:(buf instanceof ArrayBuffer?buf.slice(0):buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength));
-  lightMode=(buf.byteLength||0)>6e7;  // >60 MB: draw a shorter margin. Page shells stay, so jumps still land.
-  try{const np=await pdfjsLib.getDocument({data:buf}).promise;pdf=np}
-  catch(e){msg('Cannot open '+name+': '+e.message);tabBack();pdf||($('mHint').hidden=false);return false}
-  TN=0;
+  const large=buf.byteLength>6e7;
+  let doc;try{doc=await loadDocument(buf)}
+  catch(e){msg('Cannot open '+name+': '+e.message);return false}
+  let at=null;try{at=Object.values(await doc.getAttachments()||{}).find(x=>x.filename===ATT||x.filename===AT0||x.filename===AT1)}catch(_){}
+  if(pdf){  // Switch only after loading, so rapid opens cannot overwrite the same slot.
+    if(TABS.length>=TMAX){await closeDocument(doc);return false}
+    tabHold();TABS.push({});TI=TABS.length-1
+  }
+  pdf=doc;lightMode=large;const fp=fpr();
   selHide();
   clr();pdfName=name;pdfH=h||null;jsH=null;curN=1;BK=[];document.title='ocrp — '+name;document.body.classList.add('pdf');setTh(false,1);  // every open starts without the sidebar
   fc.clear();fClose();hintOff();$('mOv').hidden=true;
   let k=0;try{k=nload(JSON.parse(localStorage['mrdN:'+fpr()]||'{}'))}catch(_){}
-  const doc=pdf,fp=fpr();
-  let at=null;try{at=Object.values(await doc.getAttachments()||{}).find(x=>x.filename===ATT||x.filename===AT0||x.filename===AT1)}catch(_){}
-  if(doc!==pdf)return false;
   annOff=!!at;annN=0;$('mUndo').hidden=true;undoD=null;  // an ocrp copy: its highlights are drawn by ocrp, not twice
   if(!k&&at)try{k=nload(JSON.parse(new TextDecoder().decode(at.content)))}catch(_){}
   const a0={n:0};(async()=>{for(let i=1;i<=doc.numPages&&doc===pdf;i++)a0.n+=(await (await doc.getPage(i)).getAnnotations()).filter(a=>MK.has(a.subtype)).length;doc===pdf&&(annN=a0.n)})().catch(()=>{});
   msg(name+' · '+pdf.numPages+' pages'+(k?' · '+k+' notes restored':''));SC.scrollTop=0;fit();requestAnimationFrame(()=>pdf===doc&&fit());TH()&&buildThumbs().catch(()=>{});tabUI();
   recPut(fp,name,ab,h);mkThumb(doc).then(t=>{t&&(kTh.set(fp,t),recThumb(fp,t))});return true
 }
+// Page shells keep their dimensions and highlights. Only nearby pages own a bitmap and text layer.
+const drawn=new Map();
+function releasePage(d){
+  const job=drawn.get(d);if(!job)return;
+  drawn.delete(d);job.render?.cancel();job.text?.cancel();job.page?.cleanup();
+  const c=d.querySelector('canvas');if(c)c.width=c.height=0;
+  d.querySelectorAll('canvas,.textLayer,.lkl').forEach(e=>e.remove());delete d.dataset.ok
+}
+function clearPages(){++gen;obs?.disconnect();for(const d of drawn.keys())releasePage(d);V.replaceChildren()}
 function layout(){
-  const g=++gen,doc=pdf;obs?.disconnect();V.replaceChildren();
-  obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&draw(e.target)),{root:V,rootMargin:lightMode?'200px 0px':'800px 0px'});
+  clearPages();const g=gen,doc=pdf;
+  obs=new IntersectionObserver(entries=>{
+    if(g!==gen)return;
+    for(const e of entries){const d=e.target;if(e.isIntersecting){if(!drawn.has(d))draw(d,doc)}
+      else if(!getSelection()?.containsNode(d,true))releasePage(d);else if(drawn.has(d))drawn.get(d).selected=true}
+  },{root:SC,rootMargin:lightMode?'200px 0px':'800px 0px'});
   return layP=(async()=>{for(let i=1;i<=doc.numPages;i++){
     const vp=(await doc.getPage(i)).getViewport({scale});if(g!==gen)return;
     const d=el('div','page');d.dataset.n=i;d.style.cssText=`width:${vp.width}px;height:${vp.height}px;--scale-factor:${scale}`;
     hl(d);V.append(d);obs.observe(d);sched()}})().catch(()=>{}).then(()=>sched());
 }
-async function draw(d){
-  obs.unobserve(d);
+document.addEventListener('selectionchange',()=>{const sel=getSelection();
+  for(const [d,job] of drawn)if(job.selected&&!sel?.containsNode(d,true)){
+    job.selected=false;obs.unobserve(d);obs.observe(d)  // recheck its position after a native selection ends
+  }});
+async function draw(d,doc){
+  const job={};drawn.set(d,job);
   try{
-    const page=await pdf.getPage(+d.dataset.n),vp=page.getViewport({scale}),r=devicePixelRatio||1,c=el('canvas'),t=el('div','textLayer');
-    c.width=vp.width*r;c.height=vp.height*r;d.append(c,t);
-    await page.render({canvasContext:c.getContext('2d'),viewport:vp,transform:[r,0,0,r,0,0],annotationMode:annOff?pdfjsLib.AnnotationMode.DISABLE:pdfjsLib.AnnotationMode.ENABLE}).promise;
-    await pdfjsLib.renderTextLayer({textContentSource:page.streamTextContent(),container:t,viewport:vp,textDivs:[]}).promise;
-    t.append(el('div','endOfContent'));d.dataset.ok=1;lnk(page,vp,d);  // ok: drawn in full, so a link preview can copy it
-  }catch(e){d.isConnected&&msg('Page '+(+d.dataset.n)+' did not render: '+(e.message||e))}
+    const page=await doc.getPage(+d.dataset.n);if(drawn.get(d)!==job)return;
+    const vp=page.getViewport({scale}),r=devicePixelRatio||1,c=el('canvas'),t=el('div','textLayer');
+    c.width=vp.width*r;c.height=vp.height*r;d.append(c,t);job.page=page;
+    job.render=page.render({canvasContext:c.getContext('2d'),viewport:vp,transform:[r,0,0,r,0,0],annotationMode:annOff?pdfjsLib.AnnotationMode.DISABLE:pdfjsLib.AnnotationMode.ENABLE});
+    await job.render.promise;if(drawn.get(d)!==job)return;
+    job.text=pdfjsLib.renderTextLayer({textContentSource:page.streamTextContent(),container:t,viewport:vp,textDivs:[]});
+    await job.text.promise;if(drawn.get(d)!==job)return;
+    t.append(el('div','endOfContent'));d.dataset.ok=1;lnk(page,vp,d,job);
+    if(fpages[fi]===+d.dataset.n&&!$('mFind').hidden)fMark(t)
+  }catch(e){if(drawn.get(d)===job){releasePage(d);msg('Page '+d.dataset.n+' did not render: '+(e.message||e))}}
 }
 let zr=1;  // zoom relative to the fit, so each tab keeps its zoom when the card column changes its width
 function zoom(f,keep){if(!pdf)return msg('Open a PDF first');
-  const ns=Math.min(8,Math.max(.1,scale*f));if(ns===scale)return;
+  const ns=Math.min(8,Math.max(.1,scale*f));if(ns===scale){if(!V.childElementCount)layout();return}
   keep||(zr*=f);
   const y=SC.scrollTop/Math.max(1,SC.scrollHeight);scale=ns;
-  layout().then(()=>SC.scrollTop=y*SC.scrollHeight)}
+  const ready=layout();ready.then(()=>{if(ready===layP)SC.scrollTop=y*SC.scrollHeight})}
 function fit(){if(!pdf)return msg('Open a PDF first');
   N.length&&col();  // the column width always follows the current viewport before the page is fitted around it
-  pdf.getPage(1).then(p=>{const s=(SC.clientWidth-(TH()?$('mThumb').offsetWidth:0)-(N.length?noteW()+32:0)-34)/p.getViewport({scale:1}).width;zr=1;zoom(s/scale,1)}).catch(()=>{})}
-const refit=z=>pdf.getPage(1).then(p=>{const s=(SC.clientWidth-(TH()?$('mThumb').offsetWidth:0)-(N.length?noteW()+32:0)-34)/p.getViewport({scale:1}).width*(z||1);
-  if(Math.abs(s-scale)>1e-3)scale=Math.min(8,Math.max(.1,s));return layout()}).catch(()=>layout());
+  const doc=pdf;doc.getPage(1).then(p=>{if(pdf!==doc)return;const s=(SC.clientWidth-(TH()?$('mThumb').offsetWidth:0)-(N.length?noteW()+32:0)-34)/p.getViewport({scale:1}).width;zr=1;zoom(s/scale,1)}).catch(()=>{})}
+const refit=async z=>{const doc=pdf,p=await doc.getPage(1);if(doc!==pdf)return;const s=(SC.clientWidth-(TH()?$('mThumb').offsetWidth:0)-(N.length?noteW()+32:0)-34)/p.getViewport({scale:1}).width*(z||1);
+  if(Math.abs(s-scale)>1e-3)scale=Math.min(8,Math.max(.1,s));return layout()};
 function cur(){let n=0;
   for(const p of V.querySelectorAll('.page')){if(p.offsetTop-SC.scrollTop<=SC.clientHeight*.4)n=+p.dataset.n;else break}
   n&&n!==curN&&(curN=n,mark())}
@@ -788,7 +817,7 @@ PK.onmousedown=()=>{pkS=getSelection().toString()};
 PK.onclick=()=>{if(pkS||getSelection().toString())return;const r=pkR;pkOff();r&&lkGo(r)};  // a click that ends a selection, or clears one, stays
 SC.addEventListener('scroll',()=>PK.hidden||pkOff(),{passive:true});
 document.addEventListener('mousedown',e=>{PK.hidden||PK.contains(e.target)||e.target.closest('.lk')||pkOff()},true);
-const lnk=(page,vp,d)=>page.getAnnotations().then(as=>{const L=el('div','lkl');
+const lnk=(page,vp,d,job)=>page.getAnnotations().then(as=>{if(drawn.get(d)!==job)return;const L=el('div','lkl');
   for(const a of as){if(a.subtype!=='Link'||!(a.url||a.dest||a.action))continue;
     const [x1,y1,x2,y2]=vp.convertToViewportRectangle(a.rect),k=el('div','lk');
     k.style.cssText=`left:${Math.min(x1,x2)}px;top:${Math.min(y1,y2)}px;width:${Math.abs(x2-x1)}px;height:${Math.abs(y2-y1)}px`;a.url&&(k.title=a.url);
@@ -797,20 +826,21 @@ const lnk=(page,vp,d)=>page.getAnnotations().then(as=>{const L=el('div','lkl');
 
 // ---------- thumbnails ----------
 let ts=1,tobs=null,tgen=0,curN=0;const tc=new Map();  // rendered thumbnails, by fingerprint and page
+function clearThumbs(){++tgen;tobs?.disconnect();const t=$('mThumb');t.querySelectorAll('canvas').forEach(c=>c.width=c.height=0);t.replaceChildren()}
 const TH=()=>document.body.classList.contains('thumbs');
-function setTh(on,quiet){document.body.classList.toggle('thumbs',on);if(!pdf||quiet)return;  // no remembered state: the strip starts hidden with every load
-  const y=SC.scrollTop/Math.max(1,SC.scrollHeight);refit(zr).then(()=>{SC.scrollTop=y*SC.scrollHeight});on&&buildThumbs().catch(()=>{})}
+function setTh(on,quiet){document.body.classList.toggle('thumbs',on);if(!on)clearThumbs();if(!pdf||quiet)return;  // no remembered state: the strip starts hidden with every load
+  const doc=pdf,y=SC.scrollTop/Math.max(1,SC.scrollHeight);refit(zr).then(()=>{if(pdf===doc)SC.scrollTop=y*SC.scrollHeight}).catch(()=>{});on&&buildThumbs().catch(()=>{})}
 async function buildThumbs(){
-  if(!pdf||!TH())return;const g=++tgen;tobs?.disconnect();const T=$('mThumb');T.replaceChildren();
-  ts=78/(await pdf.getPage(1)).getViewport({scale:1}).width;
-  tobs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&tdraw(e.target)),{root:T,rootMargin:'300px 0px'});
+  if(!pdf||!TH())return;clearThumbs();const g=tgen,doc=pdf,T=$('mThumb');
+  const first=await doc.getPage(1);if(g!==tgen)return;ts=78/first.getViewport({scale:1}).width;
+  tobs=new IntersectionObserver(es=>es.forEach(e=>g===tgen&&e.isIntersecting&&tdraw(e.target,g)),{root:T,rootMargin:'300px 0px'});
   for(let i=1;i<=pdf.numPages;i++){
     const vp=(await pdf.getPage(i)).getViewport({scale:ts});if(g!==tgen)return;
     const d=el('div','tp');d.dataset.n=i;
     const ph=el('div','ph');ph.style.height=Math.round(vp.height)+'px';
     d.append(ph,el('b',0,i));T.append(d);tobs.observe(d)}
   g===tgen&&mark()}
-async function tdraw(d){
+async function tdraw(d,g){
   tobs.unobserve(d);
   try{const ph=d.firstChild,n=+d.dataset.n,k=fpr()+'|'+n,hit=tc.get(k);
     if(hit){const im=el('img');im.src=hit;ph.replaceWith(im);return}
@@ -818,7 +848,7 @@ async function tdraw(d){
     r=Math.min(2,devicePixelRatio||1),c=el('canvas');
   c.width=vp.width*r;c.height=vp.height*r;
   await p.render({canvasContext:c.getContext('2d'),viewport:vp,transform:[r,0,0,r,0,0],annotationMode:annOff?pdfjsLib.AnnotationMode.DISABLE:pdfjsLib.AnnotationMode.ENABLE}).promise;
-  ph.replaceWith(c);try{tc.set(k,c.toDataURL('image/jpeg',.7));tc.size>400&&tc.delete(tc.keys().next().value)}catch(_){}
+  if(g!==tgen){c.width=c.height=0;return}ph.replaceWith(c);try{tc.set(k,c.toDataURL('image/jpeg',.7));tc.size>400&&tc.delete(tc.keys().next().value)}catch(_){}
   }catch(_){}}
 function mark(){const T=$('mThumb'),t=T.querySelector(`.tp[data-n="${curN}"]`);
   t&&(T.querySelectorAll('.tp.cur').forEach(x=>x.classList.remove('cur')),t.classList.add('cur'),t.scrollIntoView({block:'nearest'}))}
@@ -907,13 +937,13 @@ KQ.addEventListener('keydown',e=>{
 $('mK').addEventListener('mousedown',e=>{e.target===$('mK')&&kClose()});
 addEventListener('focus',()=>{pdf||($('mHint').hidden=false)});  // the picker closed with nothing opened: back comes the card
 // ---------- find (F) ----------
-const FQ=$('mFindQ'),FS=$('mFindS');let fpages=[],fi=-1,fc=new Map(),fTm=0;
+const FQ=$('mFindQ'),FS=$('mFindS');let fpages=[],fi=-1,fc=new Map(),fTm=0,fJob=0;
 const fOpen=()=>{if(!pdf)return;$('mFind').hidden=false;FQ.focus();FQ.select()},
   fUnmark=()=>document.querySelectorAll('#mView mark.fnd').forEach(m=>{const p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()}),
-  fClose=()=>{$('mFind').hidden=true;FQ.value='';fpages=[];fi=-1;fUnmark();FS.textContent=''},
-  fText=async n=>{const c=fc.get(n);if(c!=null)return c;const t=await (await pdf.getPage(n)).getTextContent(),s=t.items.map(i=>i.str).join('');fc.set(n,s);return s},
-  fScan=async()=>{fUnmark();fpages=[];fi=-1;FS.textContent='';const q=FQ.value.trim().toLowerCase();if(!q||!pdf)return;
-    for(let n=1;n<=pdf.numPages;n++){let t='';try{t=await fText(n)}catch(_){}if(t.includes(q))fpages.push(n)}
+  fClose=()=>{++fJob;clearTimeout(fTm);$('mFind').hidden=true;FQ.value='';fpages=[];fi=-1;fUnmark();FS.textContent=''},
+  fText=async(doc,n)=>{const c=fc.get(n);if(c!=null)return c;const t=await (await doc.getPage(n)).getTextContent(),s=t.items.map(i=>i.str).join('');if(doc===pdf)fc.set(n,s);return s},
+  fScan=async()=>{const doc=pdf,job=++fJob;fUnmark();fpages=[];fi=-1;FS.textContent='';const q=FQ.value.trim().toLowerCase();if(!q||!pdf)return;
+    for(let n=1;n<=doc.numPages;n++){let t='';try{t=await fText(doc,n)}catch(_){}if(job!==fJob)return;if(t.includes(q))fpages.push(n)}
     FS.textContent=fpages.length?(fpages.length>1?fpages.length+' pages':'1 page'):'no match'},
   fGo=async d=>{if(!fpages.length)return;fi=(fi+d+fpages.length)%fpages.length;const n=fpages[fi];goto(n);FS.textContent=(fi+1)+'/'+fpages.length;
     for(let i=0;i<25;i++){await new Promise(r=>setTimeout(r,80));const tl=V.querySelector(`.page[data-n="${n}"] .textLayer`);
